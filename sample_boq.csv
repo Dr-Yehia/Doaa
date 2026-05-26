@@ -1,0 +1,6 @@
+item_code,description,unit,quantity,unit_price,total_cost,reference_price,reference_quantity,category,row_type,labor_hours,people_count,material_machine_flag
+EXC-001,"Soil excavation using dragline excavator, soil group 1",m3,1.48,2335.89,3420.84,2100.00,1.22,Earthworks,Resource,87.4,9,machine
+CON-015,"Reinforced concrete grade C30 for foundation works",m3,12.00,145.50,1746.00,150.00,12.50,Concrete,Resource,45.0,6,material
+FOR-021,"Timber formwork to vertical concrete surfaces",m2,80.00,23.40,1872.00,22.00,75.00,Formwork,Resource,120.0,8,labor
+STE-009,"High yield reinforcement bars supply and fix",ton,3.20,900.00,2880.00,850.00,3.00,Rebar,Resource,38.0,5,material
+MEP-044,"Mechanical equipment installation with testing and commissioning",item,1.00,4800.00,4800.00,4200.00,1.00,MEP,Resource,64.0,4,machine
