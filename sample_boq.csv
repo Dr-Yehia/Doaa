@@ -1,6 +1,43 @@
-item_code,description,unit,quantity,unit_price,total_cost,reference_price,reference_quantity,category,row_type,labor_hours,people_count,material_machine_flag
-EXC-001,"Soil excavation using dragline excavator, soil group 1",m3,1.48,2335.89,3420.84,2100.00,1.22,Earthworks,Resource,87.4,9,machine
-CON-015,"Reinforced concrete grade C30 for foundation works",m3,12.00,145.50,1746.00,150.00,12.50,Concrete,Resource,45.0,6,material
-FOR-021,"Timber formwork to vertical concrete surfaces",m2,80.00,23.40,1872.00,22.00,75.00,Formwork,Resource,120.0,8,labor
-STE-009,"High yield reinforcement bars supply and fix",ton,3.20,900.00,2880.00,850.00,3.00,Rebar,Resource,38.0,5,material
-MEP-044,"Mechanical equipment installation with testing and commissioning",item,1.00,4800.00,4800.00,4200.00,1.00,MEP,Resource,64.0,4,machine
+item_code,description,unit,quantity,unit_price,total_cost,reference_price,reference_quantity,category,labor_hours,people_count,resource_type
+EXC-001,"Bulk excavation in ordinary soil including disposal off site",m3,1250,4.80,6000.00,4.50,1200,Earthworks,320,8,machine
+EXC-002,"Excavation in rock using hydraulic breaker including removal",m3,180,28.50,5130.00,22.00,150,Earthworks,240,6,machine
+EXC-003,"Backfilling with approved material compacted in layers",m3,950,3.20,3040.00,3.10,900,Earthworks,180,5,machine
+EXC-004,"Dewatering of excavation by wellpoint system",wk,12,1450.00,17400.00,1500.00,12,Earthworks,96,4,machine
+EXC-005,"Trench excavation for underground services including backfill",m3,310,6.20,1922.00,5.90,300,Earthworks,150,5,machine
+CON-001,"Plain concrete grade C15 blinding under foundations",m3,85,92.00,7820.00,95.00,88,Concrete,110,6,material
+CON-002,"Reinforced concrete grade C30 for isolated footings",m3,320,138.00,44160.00,142.00,315,Concrete,480,10,material
+CON-003,"Reinforced concrete grade C35 for columns",m3,145,162.00,23490.00,158.00,140,Concrete,420,9,material
+CON-004,"Reinforced concrete grade C40 for core walls including pumping",m3,210,196.00,41160.00,168.00,205,Concrete,510,11,material
+CON-005,"Mass concrete works miscellaneous",m3,60,150.00,9000.00,120.00,30,Concrete,90,4,material
+CON-006,"Precast concrete boundary wall panels supply and install",m2,540,46.00,24840.00,44.50,530,Concrete,240,6,material
+REB-001,"High yield deformed reinforcement bars 12-25mm supply cut bend and fix",t,48,920.00,44160.00,905.00,47,Rebar,760,14,material
+REB-002,"Welded steel mesh fabric A252 in ground slabs",m2,2600,6.40,16640.00,6.10,2550,Rebar,210,6,material
+REB-003,"Reinforcement steel miscellaneous items",t,9,1480.00,13320.00,950.00,4,Rebar,60,3,material
+FOR-001,"Timber formwork to sides of foundations",m2,680,21.50,14620.00,22.40,700,Formwork,540,9,labor
+FOR-002,"Steel formwork to circular columns",m2,240,38.00,9120.00,35.50,230,Formwork,380,8,labor
+FOR-003,"Formwork to soffits of suspended slabs including props",m2,1850,27.80,51430.00,26.90,1800,Formwork,980,16,labor
+MAS-001,"Solid cement block walls 200mm thick in cement mortar",m2,1450,17.20,24940.00,16.80,1400,Masonry,620,12,material
+MAS-002,"Hollow block walls 150mm thick for internal partitions",m2,980,14.60,14308.00,14.90,1000,Masonry,410,9,material
+WAT-001,"Bituminous membrane waterproofing 4mm torch applied to raft slab",m2,1100,9.80,10780.00,9.20,1080,Waterproofing,260,7,material
+WAT-002,"Crystalline waterproofing treatment to basement retaining walls",m2,760,14.50,11020.00,11.00,540,Waterproofing,200,6,material
+STL-001,"Structural steel grade S355 fabrication and erection of main frames",t,64,2350.00,150400.00,2280.00,62,SteelStructure,880,15,material
+STL-002,"Galvanized steel purlins and side rails fixed to steel frame",t,18,2150.00,38700.00,2080.00,17.5,SteelStructure,160,5,material
+MEC-001,"Supply and install chilled water pump 45 kW including testing",no,6,8400.00,50400.00,8100.00,6,Mechanical,140,5,machine
+MEC-002,"Mechanical equipment installation general",lot,1,96000.00,96000.00,60000.00,1,Mechanical,320,8,machine
+MEC-003,"Galvanized sheet metal ductwork including insulation and supports",m2,3200,11.80,37760.00,11.20,3100,HVAC,540,10,material
+ELE-001,"LV cables XLPE 4x95mm laid in trench including termination",m,2400,14.20,34080.00,13.80,2350,Electrical,380,8,material
+ELE-002,"Main distribution board 1600A form 4 supply and installation",no,2,28500.00,57000.00,27200.00,2,Electrical,90,4,machine
+ELE-003,"LED recessed light fittings 600x600 supply and install",no,850,24.50,20825.00,23.00,820,Electrical,260,7,material
+PLU-001,"uPVC drainage pipework 110mm diameter including fittings",m,1350,8.90,12015.00,8.60,1300,Plumbing,290,7,material
+PLU-002,"Sanitary fixtures complete set miscellaneous",no,45,310.00,13950.00,198.00,24,Plumbing,130,5,material
+FIN-001,"Ceramic floor tiles 600x600 laid on screed bedding",m2,2100,18.40,38640.00,17.90,2050,Finishes,720,13,material
+FIN-002,"Gypsum board suspended ceiling including framing system",m2,1650,13.70,22605.00,13.20,1600,Finishes,510,10,material
+FIN-003,"Internal emulsion paint three coats to plastered walls",m2,4800,3.10,14880.00,3.00,4700,Finishes,430,11,labor
+FIN-004,"External works decoration miscellaneous allowance",lot,1,52000.00,52000.00,30000.00,1,Finishes,0,0,material
+ROD-001,"Asphalt wearing course 50mm thick to roads and parking areas",m2,5200,7.40,38480.00,7.10,5100,Roads,340,9,machine
+ROD-002,"Precast concrete kerbs bedded jointed and pointed",m,1850,9.60,17760.00,9.30,1800,Roads,280,7,labor
+LAN-001,"Topsoil supply and spread to landscape areas 300mm thick",m3,420,6.80,2856.00,6.50,400,Landscaping,110,4,material
+GEN-001,"Temporary site facilities offices and general requirements",mo,14,8200.00,114800.00,7900.00,14,General,0,0,material
+GEN-002,"Allowance for unforeseen sundry works",lot,1,75000.00,75000.00,40000.00,1,General,0,0,material
+ERR-001,"Duplicate placeholder row",no,0,0.00,0.00,0.00,0,General,0,0,material
+ERR-002,"Incomplete item with missing rate",m2,100,,,,100,Finishes,0,0,material
