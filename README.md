@@ -1,24 +1,34 @@
-# AI-Powered BoQ Cost Risk Analysis Prototype
+# AI-Powered BoQ Cost Risk Analysis — Research Prototype
 
-A Streamlit prototype for item-level Bill of Quantities (BoQ) cost risk analysis. The app calculates price deviation, semantic similarity, quantity risk, composite risk score, risk classification, treatment strategy, contingency, and optional CatBoost validation/training.
+A single-page Streamlit application that demonstrates, stage by stage, the methodology of the research proposal *"AI-Powered Cost Risk Analysis of Bill of Quantities Items Using Semantic Text Matching, Machine Learning Validation, and Risk-Based Contingency Estimation"*.
 
-## Features
+The interface mirrors the **BoQ Cost Risk Analysis Workflow** (Figure 1 of the proposal). Every numbered stage of the flowchart is rendered as a sequential section, computed automatically on a curated demonstration dataset embedded in the repository — **no file input is required**.
 
-- Upload CSV/XLSX BoQ files.
-- Map flexible column names from your dataset.
-- Calculate:
-  - Price deviation: `PV = P_actual / P_reference - 1`
-  - Quantity risk: `QR = Q_actual / Q_reference - 1`
-  - Semantic similarity: cosine similarity between BoQ item description and ISO-style risk reference clauses.
-  - Composite risk score: `Rs = 0.4|PV| + 0.4(1 - SIM) + 0.2|QR|`
-  - Contingency: `Contingency = Rate × Total Cost`
-- Train/validate a CatBoost model using formula-based `Rs` as a temporary target.
-- Compute validation metrics: R², RMSE, MAE, and MAPE.
-- Export final item-level risk report as CSV.
+## Workflow stages
 
-## Important research note
+| Stage | Description |
+|-------|-------------|
+| 1 | BoQ data input and preprocessing (invalid rows removed, missing references imputed) |
+| 2A | Price deviation: `PV = P_actual / P_reference − 1` |
+| 2B | Semantic embedding of item descriptions (Sentence-BERT, with calibrated TF-IDF fallback) |
+| 3 | Semantic matching against an ISO 31000-aligned construction risk knowledge base (cosine similarity) |
+| 4 | Composite risk score: `Rs = 0.4·\|PV\| + 0.4·(1 − SIM) + 0.2·\|QR\|` (weights adjustable for sensitivity analysis) |
+| 5 | CatBoost training and validation with a formal **model decision gate**: R² ≥ 0.70, RMSE ≤ 0.15, MAE ≤ 0.10, MAPE ≤ 10% — Accepted / Not Accepted with a re-train loop |
+| 6 | Five-level risk classification (Critical/High/Medium/Low/Normal) with regression **and** classification metrics (accuracy, precision, recall, F1, confusion matrix) |
+| 7 | ISO 31000 treatment strategy and item-level contingency: `Contingency = Rate × Total Cost` |
+| 8 | Final explainable item-level risk report with per-item recommendations, downloadable as CSV |
 
-The current prototype produces formula-based risk outputs and can train a demonstration CatBoost model using the formula-derived target. This output should be treated as a decision-support prototype until a validated historical labelled dataset is used to train and integrate the final model.
+## Semantic backend
+
+- **Sentence-BERT** (`all-MiniLM-L6-v2`) is used automatically when `sentence-transformers` is installed (uncomment the line in `requirements.txt`).
+- Otherwise the app falls back to a **calibrated TF-IDF** lexical similarity (square-root calibration keeps the classification thresholds of the proposal applicable). The active backend is always displayed in the sidebar.
+
+## Repository contents
+
+- `app.py` — the application (all computation in pure functions, UI mirrors the flowchart).
+- `sample_boq.csv` — curated demonstration BoQ dataset (40 valid items across 13 work categories, plus 2 deliberately invalid rows to demonstrate preprocessing).
+- `iso_reference.csv` — construction risk knowledge base: 13 risk clauses written in construction vocabulary and mapped to ISO 31000:2018 clauses.
+- `.streamlit/config.toml` — theme configuration.
 
 ## Run locally
 
@@ -29,16 +39,16 @@ streamlit run app.py
 
 ## Deploy on Streamlit Community Cloud
 
-1. Create a new GitHub repository.
-2. Upload `app.py`, `requirements.txt`, `iso_reference.csv`, `sample_boq.csv`, and `.streamlit/config.toml`.
-3. Go to Streamlit Community Cloud.
-4. Select the repository and set the main file path to `app.py`.
-5. Deploy.
+Point the deployment at `app.py`. The default (TF-IDF fallback) deployment is lightweight; enable SBERT by uncommenting `sentence-transformers` in `requirements.txt` if the hosting plan allows the PyTorch dependency.
 
-## Main references
+## Research scope note
 
-- Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.
-- CatBoost: unbiased boosting with categorical features.
-- ISO 31000:2018 risk-management principles.
-- scikit-learn regression metrics documentation.
-- Streamlit documentation.
+The demonstration dataset and the formula-derived training target serve to illustrate the framework. The full study will substitute a validated historical BoQ/WorkItems dataset and labelled targets before reporting final model performance.
+
+## Key references
+
+- Reimers, N., & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.* arXiv:1908.10084.
+- Prokhorenkova, L., et al. (2019). *CatBoost: unbiased boosting with categorical features.* arXiv:1706.09516.
+- ISO 31000:2018. *Risk management — Guidelines.*
+- Barredo Arrieta, A., et al. (2020). *Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI.* Information Fusion, 58.
+- scikit-learn documentation — regression and classification metrics.
